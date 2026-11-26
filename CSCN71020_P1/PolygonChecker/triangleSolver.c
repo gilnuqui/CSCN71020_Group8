@@ -8,22 +8,31 @@
 
 char* analyzeTriangle(int side1, int side2, int side3) {
 	char* result = "";
-	if (side1 <= 0 || side2 <= 0 || side3 <= 0) {
-		result = "Not a triangle";
-	}
-	else if (side1 == side2 && side1 == side3) {
-		result = "Equilateral triangle";
-	}
-	else if ((side1 == side2 && side1 != side3) || 
-		(side1 == side3 && side1 != side2))
-	{
-		result = "Isosceles triangle";
-	}
-	else {
-		result = "Scalene triangle";
-	}
 
-	return result;
+// check if any side is zero or negative
+if (side1 <= 0 || side2 <= 0 || side3 <= 0) {
+	result = "Not a triangle";
+}
+// to check the triangle inequality rule
+else if ((long long)side1 + side2 <= side3 ||
+	(long long)side1 + side3 <= side2 ||
+	(long long)side2 + side3 <= side1) {
+	result = "Not a triangle";
+}
+// to check if all three sides are equal
+else if (side1 == side2 && side1 == side3) {
+	result = "Equilateral triangle";
+}
+// to check if at least two sides are equal
+else if (side1 == side2 || side1 == side3 || side2 == side3) {
+	result = "Isosceles triangle";
+}
+// if all sides are different then it is scalene
+else {
+	result = "Scalene triangle";
+}
+
+return result;
 }
 
 int calculateTriangleAngles(int side1, int side2, int side3, double angles[3])
@@ -31,14 +40,13 @@ int calculateTriangleAngles(int side1, int side2, int side3, double angles[3])
 	// make sure the sides are positive
 	if (side1 <= 0 || side2 <= 0 || side3 <= 0)
 	{
-		return 0; // Not a valid triangle
+		return 0;
 	}
 
-	// Check the triangle inequality rule.
-	// The sum of any two sides must be greater than the third side.
+	// check the triangle inequality rule - the sum of any two sides must be greater than the third side
 	if (side1 + side2 <= side3 || side1 + side3 <= side2 || side2 + side3 <= side1)
 	{
-		return 0; // Not a valid triangle
+		return 0;
 	}
 	
 	double a = side1;
