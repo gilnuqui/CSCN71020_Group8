@@ -3,9 +3,14 @@
 
 #include "main.h"
 #include "triangleSolver.h"
+#include"rectanglesolver.h"
 
 int clearInput(void);
 int side = 0;
+
+int clearInput(void);
+void getRectanglePoints(float pts[4][2]);
+
 
 int main()
 {
@@ -54,6 +59,38 @@ int main()
 
             break;
 
+        case 2:
+        {
+            printf_s("Rectangle selected.\n");
+
+            float pts[4][2] = { 0 };
+            getRectanglePoints(pts);
+
+            double perimeter = 0.0;
+            double area = 0.0;
+
+            int isRectangle = analyzeFourSides(
+                pts[0][0], pts[0][1],
+                pts[1][0], pts[1][1],
+                pts[2][0], pts[2][1],
+                pts[3][0], pts[3][1],
+                &perimeter, &area);
+
+            printf_s("Perimeter: %.2f\n", perimeter);
+
+            if (isRectangle)
+            {
+                printf_s("The points form a rectangle.\n");
+                printf_s("Area: %.2f\n", area);
+            }
+            else
+            {
+                printf_s("The points do not form a rectangle.\n");
+            }
+
+            break;
+        }
+
         case 0:
 
             continueProgram = false;
@@ -81,6 +118,7 @@ void printWelcome()
 int printShapeMenu()
 {
     printf_s("1. Triangle\n");
+    printf_s("2. Rectangle\n");
     printf_s("0. Exit\n");
 
     int shapeChoice;
@@ -115,6 +153,37 @@ int* getTriangleSides(int* triangleSides)
     }
 
     return triangleSides;
+}
+
+void getRectanglePoints(float pts[4][2])
+{
+    for (int i = 0; i < 4; i++)
+    {
+        int valid = 0;
+
+        while (!valid)
+        {
+            printf_s("Enter x and y for point %d : ", i + 1);
+
+            int count = scanf_s("%f %f", &pts[i][0], &pts[i][1]);
+
+            if (count == EOF)
+            {
+                return;
+            }
+
+            int clean = clearInput();
+
+            if (count == 2 && clean)
+            {
+                valid = 1;
+            }
+            else
+            {
+                printf_s("Invalid input. Please enter two numbers.\n");
+            }
+        }
+    }
 }
 
 int clearInput(void)
