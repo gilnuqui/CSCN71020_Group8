@@ -4,83 +4,131 @@
 #include "main.h"
 #include "triangleSolver.h"
 
+int clearInput(void);
 int side = 0;
 
-int main() {
-	bool continueProgram = true;
-	while (continueProgram) {
-		printWelcome();
+int main()
+{
+    bool continueProgram = true;
 
-		int shapeChoice = printShapeMenu();
+    while (continueProgram)
+    {
+        printWelcome();
 
-		switch (shapeChoice)
-		{
+        int shapeChoice = printShapeMenu();
 
-		case 1:
+        switch (shapeChoice)
+        {
+        case 1:
 
-			printf_s("Triangle selected.\n");
-			int triangleSides[3] = { 0, 0, 0 };
-			int* triangleSidesPtr = getTriangleSides(triangleSides);
-			//printf_s("! %d\n", triangleSidesPtr[0]);
-			char* result = analyzeTriangle(triangleSidesPtr[0], triangleSidesPtr[1], triangleSidesPtr[2]);
-			printf_s("%s\n", result);
+            printf_s("Triangle selected.\n");
 
-			//store three calculated angles
-			double angles[3];
-			//calculate angles
-			if (calculateTriangleAngles(triangleSidesPtr[0], triangleSidesPtr[1], triangleSidesPtr[2], angles))
-			{
-				printf("\nInterior angles of the triangle are:\n");
-				printf("Angle A: %.2f\n", angles[0]);
-				printf("Angle B: %.2f\n", angles[1]);
-				printf("Angle C: %.2f\n", angles[2]);
-			}
-			else
-			{
-				printf("Invalid triangle sides.\n");
-			}
-			break;
+            int triangleSides[3] = { 0, 0, 0 };
+            int* triangleSidesPtr = getTriangleSides(triangleSides);
 
-		case 0:
+            char* result = analyzeTriangle(
+                triangleSidesPtr[0],
+                triangleSidesPtr[1],
+                triangleSidesPtr[2]);
 
-			continueProgram = false;
-			break;
+            printf_s("%s\n", result);
 
-		default:
+            // used for storing three calculated angles
+            double angles[3];
 
-			printf_s("Invalid value entered.\n");
-			break;
-		}
+            // calculate angles
+            if (calculateTriangleAngles(
+                triangleSidesPtr[0],
+                triangleSidesPtr[1],
+                triangleSidesPtr[2], angles))
+            {
+                printf("\nInterior angles of the triangle are:\n");
+                printf("Angle A: %.2f\n", angles[0]);
+                printf("Angle B: %.2f\n", angles[1]);
+                printf("Angle C: %.2f\n", angles[2]);
+            }
+            else
+            {
+                printf("Invalid triangle sides.\n");
+            }
 
-	}
-	
+            break;
+
+        case 0:
+
+            continueProgram = false;
+            break;
+
+        default:
+
+            printf_s("Invalid value entered.\n");
+            break;
+        }
+    }
+
+    return 0;
 }
 
-void printWelcome() {
-	printf_s("\n");
-	printf_s(" **********************\n");
-	printf_s("**     Welcome to     **\n");
-	printf_s("**   Polygon Checker  **\n");
-	printf_s(" **********************\n");
+void printWelcome()
+{
+    printf_s("\n");
+    printf_s(" **********************\n");
+    printf_s("**     Welcome to     **\n");
+    printf_s("**   Polygon Checker  **\n");
+    printf_s(" **********************\n");
 }
 
-int printShapeMenu() {
-	printf_s("1. Triangle\n");
-	printf_s("0. Exit\n");
+int printShapeMenu()
+{
+    printf_s("1. Triangle\n");
+    printf_s("0. Exit\n");
 
-	int shapeChoice ;
+    int shapeChoice;
 
-	printf_s("Enter number: ");
-	scanf_s("%d", &shapeChoice);
+    printf_s("Enter number: ");
 
-	return shapeChoice;
+    int result = scanf_s("%d", &shapeChoice);
+
+    if (result == EOF)
+    {
+        return 0;
+    }
+
+    int validInput = clearInput();
+
+    // to check if the input is invalid
+    if (result != 1 || validInput == 0)
+    {
+        return -1;
+    }
+
+    return shapeChoice;
 }
 
-int* getTriangleSides(int* triangleSides) {
-	printf_s("Enter the three sides of the triangle: ");
-	for (int i = 0; i < 3; i++)
-	{
-		scanf_s("%d", &triangleSides[i]);
-	}
-	return triangleSides;
+int* getTriangleSides(int* triangleSides)
+{
+    printf_s("Enter the three sides of the triangle: ");
+
+    for (int i = 0; i < 3; i++)
+    {
+        scanf_s("%d", &triangleSides[i]);
+    }
+
+    return triangleSides;
+}
+
+int clearInput(void)
+{
+    char c;
+    int validInput = 1;
+
+    while (scanf_s("%c", &c, 1u) == 1 && c != '\n')
+    {
+        if (c != ' ')
+        {
+            validInput = 0;
+        }
+    }
+
+    return validInput;
 }
