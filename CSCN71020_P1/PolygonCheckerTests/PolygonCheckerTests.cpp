@@ -1,4 +1,3 @@
-#include "pch.h"
 #include "CppUnitTest.h"
 
 extern "C"
@@ -22,21 +21,117 @@ namespace PolygonCheckerTests
 	};
 
 	// interior angles tests
+
 	TEST_CLASS(TriangleAnglesTests)
 	{
 	public:
 		
-		TEST_METHOD(equilateralTriangle)
-		{
-			double angles[3];
+        //TA01 - equilateral triangle
+        TEST_METHOD(EquilateralTriangleAngles)
+        {
+            double angles[3];
 
-			int result = calculateTriangleAngles(5, 5, 5, angles);
+            int result = calculateTriangleAngles(5, 5, 5, angles);
 
-			Assert::AreEqual(1, result);
-			Assert::AreEqual(60.0, angles[0], 0.01);
-			Assert::AreEqual(60.0, angles[1], 0.01);
-			Assert::AreEqual(60.0, angles[2], 0.01);
-		}
+            Assert::AreEqual(1, result);
+            Assert::AreEqual(60.0, angles[0], 0.01);
+            Assert::AreEqual(60.0, angles[1], 0.01);
+            Assert::AreEqual(60.0, angles[2], 0.01);
+        }
+
+        //TA02 - isosceles triangle
+        TEST_METHOD(IsoscelesTriangleAngles)
+        {
+            double angles[3];
+
+            int result = calculateTriangleAngles(5, 5, 6, angles);
+
+            Assert::AreEqual(1, result);
+            Assert::AreEqual(53.13, angles[0], 0.01);
+            Assert::AreEqual(53.13, angles[1], 0.01);
+            Assert::AreEqual(73.74, angles[2], 0.01);
+        }
+
+        //TA03 - right triangle
+        TEST_METHOD(RightTriangleAngles)
+        {
+            double angles[3];
+
+            int result = calculateTriangleAngles(3, 4, 5, angles);
+
+            Assert::AreEqual(1, result);
+            Assert::AreEqual(36.87, angles[0], 0.01);
+            Assert::AreEqual(53.13, angles[1], 0.01);
+            Assert::AreEqual(90.0, angles[2], 0.01);
+        }
+
+        //TA04 - obtuse triangle
+        TEST_METHOD(ObtuseTriangleAngles)
+        {
+            double angles[3];
+
+            int result = calculateTriangleAngles(3, 4, 6, angles);
+
+            Assert::AreEqual(1, result);
+            Assert::AreEqual(26.38, angles[0], 0.01);
+            Assert::AreEqual(36.34, angles[1], 0.01);
+            Assert::AreEqual(117.28, angles[2], 0.01);
+        }
+
+        //TA05 - zero side length
+        TEST_METHOD(ZeroSideLength)
+        {
+            double angles[3];
+
+            int result = calculateTriangleAngles(0, 4, 5, angles);
+
+            Assert::AreEqual(0, result);
+        }
+
+        //TA06 - negative side length
+        TEST_METHOD(NegativeSideLength)
+        {
+            double angles[3];
+
+            int result = calculateTriangleAngles(-3, 4, 5, angles);
+
+            Assert::AreEqual(0, result);
+        }
+
+        //TA07 - invalid triangle inequality
+        TEST_METHOD(InvalidTriangleAngles)
+        {
+            double angles[3];
+
+            int result = calculateTriangleAngles(1, 2, 10, angles);
+
+            Assert::AreEqual(0, result);
+        }
+
+        //TA08 - degenerate triangle
+        TEST_METHOD(DegenerateTriangleAngles)
+        {
+            double angles[3];
+
+            int result = calculateTriangleAngles(1, 2, 3, angles);
+
+            Assert::AreEqual(0, result);
+        }
+
+        //TA09 - sum of interior angles to verify three interior angles add up to 180
+        TEST_METHOD(SumOfInteriorAngles)
+        {
+            double angles[3];
+
+            int result = calculateTriangleAngles(4, 5, 6, angles);
+
+            Assert::AreEqual(1, result);
+
+            double sum = angles[0] + angles[1] + angles[2];
+
+            Assert::AreEqual(180.0, sum, 0.01);
+        }
+
 	};
 
 	//four points tests
