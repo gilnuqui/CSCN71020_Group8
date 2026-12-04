@@ -72,64 +72,6 @@ namespace PolygonCheckerTests
                 "Not a triangle"));
         }
 
-
-        // calculateTriangleAngles tests
-
-        TEST_METHOD(Test09_ValidEquilateralTriangle)
-        {
-            double angles[3];
-
-            Assert::AreEqual(1,
-                calculateTriangleAngles(5, 5, 5, angles));
-        }
-
-        TEST_METHOD(Test10_ValidIsoscelesTriangle)
-        {
-            double angles[3];
-
-            Assert::AreEqual(1,
-                calculateTriangleAngles(5, 5, 6, angles));
-        }
-
-        TEST_METHOD(Test11_ValidScaleneTriangle)
-        {
-            double angles[3];
-
-            Assert::AreEqual(1,
-                calculateTriangleAngles(4, 5, 6, angles));
-        }
-
-        TEST_METHOD(Test12_OneSideZero)
-        {
-            double angles[3];
-
-            Assert::AreEqual(0,
-                calculateTriangleAngles(0, 4, 5, angles));
-        }
-
-        TEST_METHOD(Test13_OneSideNegative)
-        {
-            double angles[3];
-
-            Assert::AreEqual(0,
-                calculateTriangleAngles(-2, 4, 5, angles));
-        }
-
-        TEST_METHOD(Test14_TwoSidesEqualThird)
-        {
-            double angles[3];
-
-            Assert::AreEqual(0,
-                calculateTriangleAngles(2, 3, 5, angles));
-        }
-
-        TEST_METHOD(Test15_TwoSidesLessThanThird)
-        {
-            double angles[3];
-
-            Assert::AreEqual(0,
-                calculateTriangleAngles(1, 2, 10, angles));
-        }
 	};
 
 	// interior angles tests
