@@ -3,7 +3,7 @@
 extern "C"
 {
 #include "../PolygonChecker/triangleSolver.h"
-//#include "../PolygonChecker/rectanglesolver.h"
+#include "../PolygonChecker/rectanglesolver.h"
 }
 
 using namespace Microsoft::VisualStudio::CppUnitTestFramework;
@@ -189,12 +189,12 @@ namespace PolygonCheckerTests
 
 	};
 
-	/*four points tests
-	TEST_CLASS(FourSidesTest)
-	{
-	public:
+    // Four points tests
+    TEST_CLASS(FourSidesTest)
+    {
+    public:
 
-		// FS01 - RegularRectangle
+        // FS01 - RegularRectangle
         TEST_METHOD(RegularRectangle)
         {
             double perimeter = 0.0;
@@ -210,6 +210,143 @@ namespace PolygonCheckerTests
             Assert::AreEqual(12.00, area, 0.01);
         }
 
-	};
-    */
+        // FS02 - Square
+        TEST_METHOD(Square)
+        {
+            double perimeter = 0.0;
+            double area = 0.0;
+
+            int result = analyzeFourSides(
+                0.0f, 0.0f, 4.0f, 0.0f,
+                4.0f, 4.0f, 0.0f, 4.0f,
+                &perimeter, &area);
+
+            Assert::AreEqual(1, result);
+            Assert::AreEqual(16.00, perimeter, 0.01);
+            Assert::AreEqual(16.00, area, 0.01);
+        }
+
+        // FS03 - RotatedSquare
+        TEST_METHOD(RotatedSquare)
+        {
+            double perimeter = 0.0;
+            double area = 0.0;
+
+            int result = analyzeFourSides(
+                0.0f, 0.0f, 2.0f, 2.0f,
+                0.0f, 4.0f, -2.0f, 2.0f,
+                &perimeter, &area);
+
+            Assert::AreEqual(1, result);
+            Assert::AreEqual(11.31, perimeter, 0.01);
+            Assert::AreEqual(8.00, area, 0.01);
+        }
+
+        // FS04 - NegativeCoordinates
+        TEST_METHOD(NegativeCoordinates)
+        {
+            double perimeter = 0.0;
+            double area = 0.0;
+
+            int result = analyzeFourSides(
+                -5.0f, -4.0f, -1.0f, -4.0f,
+                -1.0f, -2.0f, -5.0f, -2.0f,
+                &perimeter, &area);
+
+            Assert::AreEqual(1, result);
+            Assert::AreEqual(12.00, perimeter, 0.01);
+            Assert::AreEqual(8.00, area, 0.01);
+        }
+
+        // FS05 - DecimalCoordinates
+        TEST_METHOD(DecimalCoordinates)
+        {
+            double perimeter = 0.0;
+            double area = 0.0;
+
+            int result = analyzeFourSides(
+                0.5f, 0.5f, 3.0f, 0.5f,
+                3.0f, 2.0f, 0.5f, 2.0f,
+                &perimeter, &area);
+
+            Assert::AreEqual(1, result);
+            Assert::AreEqual(8.00, perimeter, 0.01);
+            Assert::AreEqual(3.75, area, 0.01);
+        }
+
+        // FS06 - NonRectangularParallelogram
+        TEST_METHOD(NonRectangularParallelogram)
+        {
+            double perimeter = 0.0;
+            double area = 0.0;
+
+            int result = analyzeFourSides(
+                0.0f, 0.0f, 4.0f, 0.0f,
+                6.0f, 3.0f, 2.0f, 3.0f,
+                &perimeter, &area);
+
+            Assert::AreEqual(0, result);
+            Assert::AreEqual(15.21, perimeter, 0.01);
+        }
+
+        // FS07 - NonRectangularRhombus
+        TEST_METHOD(NonRectangularRhombus)
+        {
+            double perimeter = 0.0;
+            double area = 0.0;
+
+            int result = analyzeFourSides(
+                0.0f, 0.0f, 5.0f, 0.0f,
+                8.0f, 4.0f, 3.0f, 4.0f,
+                &perimeter, &area);
+
+            Assert::AreEqual(0, result);
+            Assert::AreEqual(20.00, perimeter, 0.01);
+        }
+
+        // FS08 - Trapezoid
+        TEST_METHOD(Trapezoid)
+        {
+            double perimeter = 0.0;
+            double area = 0.0;
+
+            int result = analyzeFourSides(
+                0.0f, 0.0f, 6.0f, 0.0f,
+                4.0f, 3.0f, 0.0f, 3.0f,
+                &perimeter, &area);
+
+            Assert::AreEqual(0, result);
+            Assert::AreEqual(16.61, perimeter, 0.01);
+        }
+
+        // FS09 - DuplicatePoints
+        TEST_METHOD(DuplicatePoints)
+        {
+            double perimeter = 0.0;
+            double area = 0.0;
+
+            int result = analyzeFourSides(
+                0.0f, 0.0f, 4.0f, 0.0f,
+                4.0f, 0.0f, 0.0f, 3.0f,
+                &perimeter, &area);
+
+            Assert::AreEqual(0, result);
+            Assert::AreEqual(12.00, perimeter, 0.01);
+        }
+
+        // FS10 - CollinearPoints
+        TEST_METHOD(CollinearPoints)
+        {
+            double perimeter = 0.0;
+            double area = 0.0;
+
+            int result = analyzeFourSides(
+                0.0f, 0.0f, 1.0f, 0.0f,
+                2.0f, 0.0f, 3.0f, 0.0f,
+                &perimeter, &area);
+
+            Assert::AreEqual(0, result);
+            Assert::AreEqual(6.00, perimeter, 0.01);
+        }
+    };
 }
