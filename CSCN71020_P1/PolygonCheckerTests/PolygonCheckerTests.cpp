@@ -3,6 +3,7 @@
 extern "C"
 {
 #include "../PolygonChecker/triangleSolver.h"
+//#include "../PolygonChecker/rectanglesolver.h"
 }
 
 using namespace Microsoft::VisualStudio::CppUnitTestFramework;
@@ -193,10 +194,22 @@ namespace PolygonCheckerTests
 	{
 	public:
 
-		TEST_METHOD(TestMethod1)
-		{
-			
-		}
+		// FS01 - RegularRectangle
+        TEST_METHOD(RegularRectangle)
+        {
+            double perimeter = 0.0;
+            double area = 0.0;
+
+            int result = analyzeFourSides(
+                0.0f, 0.0f, 4.0f, 0.0f,
+                4.0f, 3.0f, 0.0f, 3.0f,
+                &perimeter, &area);
+
+            Assert::AreEqual(1, result);
+            Assert::AreEqual(14.00, perimeter, 0.01);
+            Assert::AreEqual(12.00, area, 0.01);
+        }
+
 	};
     */
 }
