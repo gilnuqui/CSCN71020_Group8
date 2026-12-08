@@ -21,9 +21,15 @@
     <ClCompile Include="..\PolygonChecker\triangleSolver.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\PolygonChecker\rectangleSolver.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\PolygonChecker\triangleSolver.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\PolygonChecker\rectanglesolver.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
