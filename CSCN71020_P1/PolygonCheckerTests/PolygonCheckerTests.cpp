@@ -17,60 +17,64 @@ namespace PolygonCheckerTests
 
         // analyzeTriangle tests
 
-        TEST_METHOD(Test01_TriangleInequality)
+        // TR01 - All sides are equal
+        TEST_METHOD(TR01_EquilateralTriangle)
         {
-            Assert::AreEqual(0, strcmp(
-                analyzeTriangle(1, 2, 10),
-                "Not a triangle"));
+            Assert::AreEqual(0, strcmp(analyzeTriangle(7, 7, 7), "Equilateral triangle"));
         }
 
-        TEST_METHOD(Test02_EquilateralTriangle)
+        // TR02 - First and second sides are equal
+        TEST_METHOD(TR02_FirstAndSecondEqual)
         {
-            Assert::AreEqual(0, strcmp(
-                analyzeTriangle(5, 5, 5),
-                "Equilateral triangle"));
+            Assert::AreEqual(0, strcmp(analyzeTriangle(5, 5, 3), "Isosceles triangle"));
         }
 
-        TEST_METHOD(Test03_IsoscelesFirstTwoEqual)
+        // TR03 - First and third sides are equal
+        TEST_METHOD(TR03_FirstAndThirdEqual)
         {
-            Assert::AreEqual(0, strcmp(
-                analyzeTriangle(5, 5, 3),
-                "Isosceles triangle"));
+            Assert::AreEqual(0, strcmp(analyzeTriangle(5, 3, 5), "Isosceles triangle"));
         }
 
-        TEST_METHOD(Test04_IsoscelesFirstAndThirdEqual)
+        // TR04 - Second and third sides are equal
+        TEST_METHOD(TR04_SecondAndThirdEqual)
         {
-            Assert::AreEqual(0, strcmp(
-                analyzeTriangle(5, 3, 5),
-                "Isosceles triangle"));
+            Assert::AreEqual(0, strcmp(analyzeTriangle(3, 5, 5), "Isosceles triangle"));
         }
 
-        TEST_METHOD(Test05_ScaleneTriangle)
+        // TR05 - Two long and equal sides, thin triangle
+        TEST_METHOD(TR05_ThinIsoscelesTriangle)
         {
-            Assert::AreEqual(0, strcmp(
-                analyzeTriangle(4, 5, 6),
-                "Scalene triangle"));
+            Assert::AreEqual(0, strcmp(analyzeTriangle(15, 15, 2), "Isosceles triangle"));
         }
 
-        TEST_METHOD(Test06_OneSideZero)
+        // TR06 - Different sides
+        TEST_METHOD(TR06_ScaleneTriangle)
         {
-            Assert::AreEqual(0, strcmp(
-                analyzeTriangle(0, 4, 5),
-                "Not a triangle"));
+            Assert::AreEqual(0, strcmp(analyzeTriangle(4, 5, 6), "Scalene triangle"));
         }
 
-        TEST_METHOD(Test07_AllSidesNegative)
+        // TR07 - One side is zero
+        TEST_METHOD(TR07_ZeroSide)
         {
-            Assert::AreEqual(0, strcmp(
-                analyzeTriangle(-3, -6, -4),
-                "Not a triangle"));
+            Assert::AreEqual(0, strcmp(analyzeTriangle(0, 6, 7), "Not a triangle"));
         }
 
-        TEST_METHOD(Test08_OneSideNegative)
+        // TR08 - One side is negative
+        TEST_METHOD(TR08_NegativeSide)
         {
-            Assert::AreEqual(0, strcmp(
-                analyzeTriangle(-2, 4, 5),
-                "Not a triangle"));
+            Assert::AreEqual(0, strcmp(analyzeTriangle(-2, 6, 7), "Not a triangle"));
+        }
+
+        // TR11 - First side is too long
+        TEST_METHOD(TR11_NotATriangle)
+        {
+            Assert::AreEqual(0, strcmp(analyzeTriangle(10, 1, 2), "Not a triangle"));
+        }
+
+        // TR12 - Two sides equal the third
+        TEST_METHOD(TR12_TwoSidesEqualThird)
+        {
+            Assert::AreEqual(0, strcmp(analyzeTriangle(1, 2, 3), "Not a triangle"));
         }
 
 	};
