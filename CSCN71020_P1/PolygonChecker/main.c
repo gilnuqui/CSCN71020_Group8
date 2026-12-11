@@ -30,7 +30,11 @@ int main()
 
             int triangleSides[3] = { 0, 0, 0 };
             int* triangleSidesPtr = getTriangleSides(triangleSides);
-
+            if (triangleSidesPtr == NULL)
+            {
+                continueProgram = false;
+                break;
+            }
             char* result = analyzeTriangle(
                 triangleSidesPtr[0],
                 triangleSidesPtr[1],
@@ -145,11 +149,35 @@ int printShapeMenu()
 
 int* getTriangleSides(int* triangleSides)
 {
-    printf_s("Enter the three sides of the triangle: ");
+    printf_s("Enter the three sides of the triangle: \n");
 
     for (int i = 0; i < 3; i++)
     {
-        scanf_s("%d", &triangleSides[i]);
+        int valid = 0;
+
+        while (valid == 0)
+        {
+            printf_s("Side %d: ", i + 1);
+
+            int result = scanf_s("%d", &triangleSides[i]);
+
+            if (result == EOF)
+            {
+                return NULL;
+            }
+
+            int clean = clearInput();
+
+            // check if the side is a positive integer
+            if (result == 1 && clean == 1 && triangleSides[i] > 0)
+            {
+                valid = 1;
+            }
+            else
+            {
+                printf_s("Invalid input. Please enter a positive integer.\n");
+            }
+        }
     }
 
     return triangleSides;
